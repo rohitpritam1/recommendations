@@ -1,0 +1,31 @@
+{
+  "assumptions": {
+    "metric": "share of enrolled users who start playing at least one title from the home row within 7 days of enrolment",
+    "baseline_rate_p0": 0.3,
+    "new_users_per_arm_per_week": 30000,
+    "alpha": 0.05,
+    "power": 0.8,
+    "follow_up_weeks": 1,
+    "min_weeks": 2
+  },
+  "scenarios": [
+    {
+      "relative_lift": 0.02,
+      "absolute_lift": 0.006,
+      "users_per_arm": 92086,
+      "weeks": 5
+    },
+    {
+      "relative_lift": 0.03,
+      "absolute_lift": 0.009,
+      "users_per_arm": 41039,
+      "weeks": 3
+    },
+    {
+      "relative_lift": 0.05,
+      "absolute_lift": 0.015,
+      "users_per_arm": 14853,
+      "weeks": 2
+    }
+  ]
+}

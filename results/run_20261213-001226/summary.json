@@ -1,0 +1,42 @@
+{
+  "run": "20261213-001226",
+  "protocol_sha256": "925b2834e6fe3d850fffc41adf47e678c9597015dcc5518f9b09319bea516b10",
+  "n_users": 6040,
+  "n_items": 3706,
+  "n_test_users": 6005,
+  "n_val_users": 5804,
+  "n_train_positives_full": 545256,
+  "n_test_positives": 30025,
+  "n_train_positives_dev": 516236,
+  "n_val_positives": 29020,
+  "best_params": {
+    "knn": {
+      "k": 50
+    },
+    "ease": {
+      "lam": 1000
+    },
+    "als": {
+      "factors": 128,
+      "regularization": 30,
+      "alpha": 2
+    },
+    "genre": {
+      "top_g": 1
+    }
+  },
+  "operating_beta": {
+    "knn": 1.5,
+    "als": 1.5,
+    "ease": 1.5
+  },
+  "best_baseline_by_validation": "genre",
+  "best_model_by_validation": "ease",
+  "als_seed_ndcg": [
+    0.08754165518078846,
+    0.08749973550647117,
+    0.0869671252996875
+  ],
+  "als_seed_ndcg_sd": 0.0003202903567449613,
+  "runtime_seconds": 254.3
+}

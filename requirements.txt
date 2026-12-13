@@ -1,0 +1,7 @@
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.2
+matplotlib==3.11.2
+implicit==0.7.3
+pytest==9.2.0
+truststore==0.10.5
