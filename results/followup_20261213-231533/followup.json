@@ -1,0 +1,19 @@
+{
+  "source_run": "run_20261213-001226",
+  "operating_beta_run2": 1.5,
+  "operating_beta_fine_grid": 1.9,
+  "ease_fit_seconds": 2.01,
+  "ease_score_1000_users_seconds": 0.065,
+  "ease_matrix_mb_float32": 54.9,
+  "n_items": 3706,
+  "ab_assumptions": {
+    "metric": "share of enrolled users who start playing at least one title from the home row within 7 days of enrolment",
+    "population": "existing users with 10 or more known positives (users below that get the popularity fallback and are a separate guardrail segment)",
+    "baseline_rate_p0": 0.3,
+    "eligible_users_per_arm_per_week": 30000,
+    "alpha": 0.05,
+    "power": 0.8,
+    "follow_up_weeks": 1,
+    "min_weeks": 2
+  }
+}

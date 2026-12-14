@@ -58,3 +58,9 @@ The text above is unchanged. Run 1 (`results/run_20261213-001006`) recorded the 
 What happened: in run 1 the validation-best ALS setting sat on three edges of its grid at once (fewest factors, strongest regularisation, lowest alpha). That means the grid was too narrow, and ALS was probably under-tuned. The test numbers of run 1 had already been printed when this was noticed, so this amendment is not blind to them. It only widens the ALS grid, and the choice is still made on validation alone. Nothing else changes (same split, same metrics, same selection rule, same grids for the other models).
 
 New ALS grid: factors in {16, 32, 64, 128}, regularisation in {0.1, 1, 3, 10, 30}, alpha in {1, 2, 5, 10, 40}, 15 iterations. Run 2 uses this grid and is the headline run. Run 1 stays in `results/` and is reported in the README.
+
+## Amendment 2 (appended 2026-12-14, after run 2)
+
+The text above, including Amendment 1, is unchanged. Run 2 recorded the SHA-256 of the file up to the end of Amendment 1, so that hash can be recomputed from the first 5,312 bytes of this file (everything before the blank line above this heading).
+
+What was added: a follow-up analysis (`python -m recs.followup`, output in `results/followup_<time>/`) written after the run 2 test numbers had been seen. It is not blind to them. It does not change any model, setting, split or run 2 number. It adds paired bootstrap differences (EASE^R against ALS, penalised against unpenalised EASE^R, penalised EASE^R against the baseline, and the last one split at 10 known positives), a finer penalty grid between 1.5 and 2 chosen on validation with the same 95% rule, and the A/B plan restated for existing users with 10 or more positives.

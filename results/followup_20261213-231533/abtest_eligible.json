@@ -1,0 +1,38 @@
+{
+  "assumptions": {
+    "metric": "share of enrolled users who start playing at least one title from the home row within 7 days of enrolment",
+    "population": "existing users with 10 or more known positives (users below that get the popularity fallback and are a separate guardrail segment)",
+    "baseline_rate_p0": 0.3,
+    "eligible_users_per_arm_per_week": 30000,
+    "alpha": 0.05,
+    "power": 0.8,
+    "follow_up_weeks": 1,
+    "min_weeks": 2
+  },
+  "scenarios": [
+    {
+      "relative_lift": 0.02,
+      "absolute_lift": 0.006,
+      "users_per_arm": 92086,
+      "weeks": 5
+    },
+    {
+      "relative_lift": 0.03,
+      "absolute_lift": 0.009,
+      "users_per_arm": 41039,
+      "weeks": 3
+    },
+    {
+      "relative_lift": 0.05,
+      "absolute_lift": 0.015,
+      "users_per_arm": 14853,
+      "weeks": 2
+    }
+  ],
+  "control": "popular in top genre",
+  "treatment": "EASE^R with popularity penalty (beta 1.5)",
+  "eligible_share_of_scored_users": 0.9418817651956702,
+  "eligible_users": 5656,
+  "offline_ndcg_control_eligible": 0.04413781325501577,
+  "offline_ndcg_treatment_eligible": 0.08736892755858927
+}

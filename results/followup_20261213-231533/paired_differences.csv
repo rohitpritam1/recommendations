@@ -1,0 +1,6 @@
+comparison,ndcg_diff,ci_lo,ci_hi,users
+"EASE^R minus ALS (mean of 3 seeds), all scored users",0.0017584988245442506,7.653948750540086e-05,0.003363783571807489,6005
+"EASE^R with penalty (beta 1.5) minus EASE^R, all scored users",0.0007409259337699689,-0.00012690639540064293,0.0016422523492672066,6005
+"EASE^R with penalty (beta 1.5) minus popular in top genre, all scored users",0.044217954961339755,0.04095982331385738,0.04793061871485488,6005
+"EASE^R with penalty (beta 1.5) minus popular in top genre, 10+ positives",0.04323111430357349,0.03949444361120647,0.04694858135577935,5656
+"EASE^R with penalty (beta 1.5) minus popular in top genre, under 10 positives",0.060210994389207996,0.04024444697267116,0.07966682521482768,349

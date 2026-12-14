@@ -9,6 +9,7 @@ switched off.
 """
 from __future__ import annotations
 
+import hashlib
 import io
 import urllib.request
 import zipfile
@@ -18,6 +19,11 @@ OFFICIAL = "https://files.grouplens.org/datasets/movielens/ml-1m.zip"
 MIRROR = "https://huggingface.co/datasets/nasserCha/movielens_rating_1m/resolve/main/{}"
 # byte sizes of the official files, used to check the mirror
 EXPECTED_SIZE = {"ratings.dat": 24594131, "movies.dat": 171308}
+# SHA-256 of the two files the published results were produced from (same byte sizes as the official files)
+EXPECTED_SHA256 = {
+    "ratings.dat": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+    "movies.dat": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9",
+}
 EXPECTED_ROWS = 1_000_209
 RAW = Path(__file__).resolve().parent.parent / "data" / "raw"
 TARGET = RAW / "ml-1m"
@@ -51,6 +57,10 @@ def fetch(force: bool = False) -> Path:
                 raise RuntimeError(f"{name}: got {len(data)} bytes, expected {size}")
             (TARGET / name).write_bytes(data)
         print("Source: Hugging Face mirror (sizes match official files)")
+    for name, digest in EXPECTED_SHA256.items():
+        got = hashlib.sha256((TARGET / name).read_bytes()).hexdigest()
+        if got != digest:
+            raise RuntimeError(f"{name}: SHA-256 {got} does not match the file the results were produced from")
     n = sum(1 for _ in open(TARGET / "ratings.dat", "rb"))
     if n != EXPECTED_ROWS:
         raise RuntimeError(f"ratings.dat has {n} rows, expected {EXPECTED_ROWS}")
